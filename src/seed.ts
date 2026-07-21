@@ -1,5 +1,4 @@
-import { getDoc, setDoc, doc } from "firebase/firestore";
-import { db } from "./firebase";
+import { db, doc, getDoc, setDoc } from "./firebase";
 import { Institution, User, PortalContent, Ledger, Schedule, Absenteeism, Exam, Homework, Appointment, Payment } from "./types";
 
 const INITIAL_INSTITUTIONS: Institution[] = [

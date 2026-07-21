@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { doc, getDoc } from "firebase/firestore";
 import { GraduationCap, ShieldAlert, Key, UserCheck, Sparkles, ArrowLeft, ArrowRight, Eye, EyeOff } from "lucide-react";
-import { db } from "../firebase";
+import { db, doc, getDoc } from "../firebase";
 import { User, UserRole } from "../types";
 
 interface LoginProps {

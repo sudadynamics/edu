@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import {
+  db,
   collection,
   onSnapshot,
   setDoc,
@@ -8,8 +9,7 @@ import {
   updateDoc,
   getDoc,
   getDocFromServer
-} from "firebase/firestore";
-import { db } from "./firebase";
+} from "./firebase";
 import { seedDatabase } from "./seed";
 import {
   User,
@@ -48,19 +48,9 @@ export default function App() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
   const [payments, setPayments] = useState<Payment[]>([]);
 
-  // DB Connection Verification Check
+  // Seed Database on Initial Boot
   useEffect(() => {
     async function initDbAndSeed() {
-      // Validate Firestore Connection
-      try {
-        await getDocFromServer(doc(db, "test", "connection"));
-      } catch (error: any) {
-        if (error instanceof Error && error.message.includes("client is offline")) {
-          console.error("Please check your Firebase configuration.");
-        }
-      }
-
-      // Seed Database on Initial Boot
       await seedDatabase();
     }
     initDbAndSeed();
